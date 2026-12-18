@@ -1,3 +1,5 @@
+import { ThemeSwitcher } from "./theme-switcher";
+
 const links = [
   { label: "Email", href: "mailto:matusala.dev@gmail.com" },
   { label: "LinkedIn", href: "https://linkedin.com/in/matusala-ermiyas" },
@@ -178,7 +180,10 @@ export default function Home() {
         </p>
       </Section>
 
-      <footer className="mt-20 text-sm text-zinc-400">© {new Date().getFullYear()} Matusala Ermiyas</footer>
+      <footer className="mt-20 flex items-center justify-between text-sm text-zinc-400">
+        <span>© {new Date().getFullYear()} Matusala Ermiyas</span>
+        <ThemeSwitcher />
+      </footer>
     </main>
   );
 }
