@@ -1,69 +1,184 @@
-import Image from "next/image";
+const links = [
+  { label: "Email", href: "mailto:matusala.dev@gmail.com" },
+  { label: "LinkedIn", href: "https://linkedin.com/in/matusala-ermiyas" },
+];
+
+const experience = [
+  {
+    role: "Flutter & Next.js Developer",
+    company: "Adonia Solutions",
+    period: "2024 — Present",
+    items: [
+      {
+        title: "Ethiopian Calendar",
+        text: "Web (Next.js) and mobile calendar with date conversion, holidays and localized tools, used by 500k+ active users.",
+      },
+      {
+        title: "Plume PDF Module",
+        text: "Flutter drag-and-drop builder for customizable medical prescription layouts across multiple document formats.",
+      },
+    ],
+  },
+  {
+    role: "Mobile & Full-Stack Developer",
+    company: "Techna Teams",
+    period: "2024",
+    items: [
+      {
+        title: "E-commerce platform",
+        text: "Web (React, Laravel) and mobile marketplace with secure payment gateways and admin workflows.",
+      },
+    ],
+  },
+  {
+    role: "Mobile Developer",
+    company: "GebeyaX",
+    period: "2024",
+    items: [
+      {
+        title: "Construction marketplace",
+        text: "Vendor–customer mobile apps for construction materials, sharing code across apps with Melos.",
+      },
+    ],
+  },
+  {
+    role: "Mobile Developer",
+    company: "Hawi Software Solutions",
+    period: "2022 — 2024",
+    items: [
+      {
+        title: "Harambee e-Students",
+        text: "Student portal for academic and financial records, used daily by thousands of students.",
+      },
+      {
+        title: "Harambee Executives",
+        text: "Executive dashboard with real-time academic and financial insights.",
+      },
+      {
+        title: "Kuush Records",
+        text: "Music streaming app for Ethiopian content, part of 20k+ installs on Google Play.",
+      },
+    ],
+  },
+];
+
+const projects = [
+  {
+    title: "Ride Care",
+    stack: "Flutter, Node.js, React",
+    text: "Ambulance booking platform for emergency and scheduled rides, with real-time workflows, admin tools and payments.",
+  },
+  {
+    title: "University Management System",
+    stack: "React, Node.js, MongoDB",
+    text: "Academic records and grading across multiple departments.",
+  },
+  {
+    title: "Video to MP3",
+    stack: "Flutter, FFmpeg",
+    text: "Lightweight desktop app for converting video files to MP3.",
+  },
+];
+
+const skills = [
+  "Flutter",
+  "Next.js",
+  "React",
+  "Vue.js",
+  "JavaScript",
+  "Tailwind CSS",
+  "Node.js",
+  "NestJS",
+  "Laravel",
+  "MongoDB",
+  "MySQL",
+  "Docker",
+];
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="mt-16">
+      <h2 className="mb-6 text-sm font-medium text-zinc-500">{title}</h2>
+      {children}
+    </section>
+  );
+}
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
+    <main className="mx-auto w-full max-w-xl px-6 py-20 sm:py-28">
+      <header>
+        <h1 className="text-xl font-semibold tracking-tight">Matusala Ermiyas</h1>
+        <p className="mt-1 text-zinc-500">Software Developer · Addis Ababa</p>
+        <p className="mt-6 leading-7 text-zinc-700 dark:text-zinc-300">
+          I build mobile and full-stack apps with Flutter, Next.js and Node. I care about clean
+          architecture, performance and software that solves real problems. I&apos;m proactive, a
+          quick learner and a team player who enjoys working closely with others to ship great
+          products.
+        </p>
+        <nav className="mt-6 flex gap-5 text-sm">
+          {links.map((l) => (
             <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              key={l.label}
+              href={l.href}
+              target={l.href.startsWith("http") ? "_blank" : undefined}
+              rel="noopener noreferrer"
+              className="text-zinc-500 underline decoration-zinc-300 underline-offset-4 transition-colors hover:text-foreground dark:decoration-zinc-700"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              {l.label}
+            </a>
+          ))}
+        </nav>
+      </header>
+
+      <Section title="Experience">
+        <div className="space-y-10">
+          {experience.map((job) => (
+            <div key={job.company}>
+              <div className="flex items-baseline justify-between gap-4">
+                <h3 className="font-medium">
+                  {job.company}
+                  <span className="font-normal text-zinc-500"> · {job.role}</span>
+                </h3>
+                <span className="shrink-0 text-sm tabular-nums text-zinc-500">{job.period}</span>
+              </div>
+              <ul className="mt-3 space-y-2">
+                {job.items.map((item) => (
+                  <li key={item.title} className="text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+                    <span className="text-foreground">{item.title}</span> — {item.text}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </Section>
+
+      <Section title="Projects">
+        <div className="space-y-6">
+          {projects.map((p) => (
+            <div key={p.title}>
+              <h3 className="font-medium">
+                {p.title}
+                <span className="ml-2 text-sm font-normal text-zinc-500">{p.stack}</span>
+              </h3>
+              <p className="mt-1 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{p.text}</p>
+            </div>
+          ))}
         </div>
-      </main>
-    </div>
+      </Section>
+
+      <Section title="Skills">
+        <p className="text-sm leading-7 text-zinc-600 dark:text-zinc-400">{skills.join(" · ")}</p>
+      </Section>
+
+      <Section title="Education">
+        <p className="text-sm text-zinc-600 dark:text-zinc-400">
+          <span className="text-foreground">BSc Computer Science</span> — Unity University
+        </p>
+      </Section>
+
+      <footer className="mt-20 text-sm text-zinc-400">© {new Date().getFullYear()} Matusala Ermiyas</footer>
+    </main>
   );
 }
