@@ -1,4 +1,5 @@
 import { ThemeSwitcher } from "./theme-switcher";
+import { siteDescription, siteUrl } from "./site";
 
 const links = [
   { label: "Email", href: "mailto:matusala.dev@gmail.com" },
@@ -97,6 +98,21 @@ const skills = [
   "Docker",
 ];
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Matusala Ermiyas",
+  jobTitle: "Software Developer",
+  description: siteDescription,
+  url: siteUrl,
+  email: "mailto:matusala.dev@gmail.com",
+  address: { "@type": "PostalAddress", addressLocality: "Addis Ababa", addressCountry: "ET" },
+  sameAs: ["https://linkedin.com/in/matusala-ermiyas"],
+  worksFor: { "@type": "Organization", name: "Adonia Solutions" },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Unity University" },
+  knowsAbout: skills,
+};
+
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="mt-16">
@@ -109,6 +125,10 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 export default function Home() {
   return (
     <main className="mx-auto w-full max-w-xl px-6 py-20 sm:py-28">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <header>
         <h1 className="text-xl font-semibold tracking-tight">Matusala Ermiyas</h1>
         <p className="mt-1 text-zinc-500">Software Developer · Addis Ababa</p>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { siteDescription, siteTitle, siteUrl } from "./site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -13,8 +14,25 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Matusala Ermiyas — Software Developer",
-  description: "Mobile and full-stack developer in Addis Ababa, building with Flutter, Next.js and Node.",
+  metadataBase: new URL(siteUrl),
+  title: siteTitle,
+  description: siteDescription,
+  authors: [{ name: "Matusala Ermiyas", url: siteUrl }],
+  alternates: { canonical: siteUrl },
+  openGraph: {
+    type: "profile",
+    url: siteUrl,
+    siteName: "Matusala Ermiyas",
+    title: siteTitle,
+    description: siteDescription,
+    firstName: "Matusala",
+    lastName: "Ermiyas",
+  },
+  twitter: {
+    card: "summary",
+    title: siteTitle,
+    description: siteDescription,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
