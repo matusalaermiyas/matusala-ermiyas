@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useSyncExternalStore } from "react";
+import { flushSync } from "react-dom";
 
 type Theme = "system" | "light" | "dark";
 
@@ -34,13 +35,36 @@ export function ThemeSwitcher() {
   // React's dev Strict Mode remount clears the attribute set by the inline script.
   useLayoutEffect(() => applyTheme(readTheme()), []);
 
-  function select(next: Theme) {
-    try {
-      if (next === "system") localStorage.removeItem("theme");
-      else localStorage.setItem("theme", next);
-    } catch {}
-    applyTheme(next);
-    listeners.forEach((l) => l());
+  function select(next: Theme, button: HTMLElement) {
+    const update = () => {
+      try {
+        if (next === "system") localStorage.removeItem("theme");
+        else localStorage.setItem("theme", next);
+      } catch {}
+      applyTheme(next);
+      flushSync(() => listeners.forEach((l) => l()));
+    };
+
+    if (
+      !document.startViewTransition ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      update();
+      return;
+    }
+
+    // Reveal the new theme as a circle growing out of the button.
+    const { left, top, width, height } = button.getBoundingClientRect();
+    const x = left + width / 2;
+    const y = top + height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+
+    document.startViewTransition(update).ready.then(() => {
+      document.documentElement.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        { duration: 500, easing: "cubic-bezier(0.4, 0, 0.2, 1)", pseudoElement: "::view-transition-new(root)" },
+      );
+    });
   }
 
   const next = themes[(themes.indexOf(theme) + 1) % themes.length];
@@ -48,12 +72,14 @@ export function ThemeSwitcher() {
   return (
     <button
       type="button"
-      onClick={() => select(next)}
+      onClick={(e) => select(next, e.currentTarget)}
       aria-label={`Theme: ${theme}. Switch to ${next}`}
       title={`Theme: ${theme}`}
       className="-m-2 rounded-md p-2 text-zinc-400 transition-colors hover:text-foreground"
     >
       <svg
+        key={theme}
+        className="theme-icon"
         width="16"
         height="16"
         viewBox="0 0 24 24"
