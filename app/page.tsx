@@ -139,7 +139,10 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <header>
-        <h1 className="enter text-xl font-semibold tracking-tight" style={delay(0)}>Matusala Ermiyas</h1>
+        <div className="enter flex items-center justify-between" style={delay(0)}>
+          <h1 className="text-xl font-semibold tracking-tight">Matusala Ermiyas</h1>
+          <ThemeSwitcher />
+        </div>
         <p className="enter mt-1 text-zinc-500" style={delay(1)}>Software Developer · Addis Ababa</p>
         <p className="enter mt-6 leading-7 text-zinc-700 dark:text-zinc-300" style={delay(2)}>
           I build mobile and full-stack apps with Flutter, Next.js and Node. I care about clean
@@ -209,9 +212,8 @@ export default function Home() {
         </p>
       </Section>
 
-      <footer className="enter mt-20 flex items-center justify-between text-sm text-zinc-400" style={delay(8)}>
-        <span>© <CurrentYear /> Matusala Ermiyas</span>
-        <ThemeSwitcher />
+      <footer className="enter mt-20 text-sm text-zinc-400" style={delay(8)}>
+        © <CurrentYear /> Matusala Ermiyas
       </footer>
     </main>
   );

@@ -43,19 +43,45 @@ export function ThemeSwitcher() {
     listeners.forEach((l) => l());
   }
 
+  const next = themes[(themes.indexOf(theme) + 1) % themes.length];
+
   return (
-    <div role="group" aria-label="Theme" className="flex gap-3">
-      {themes.map((t) => (
-        <button
-          key={t}
-          type="button"
-          aria-pressed={theme === t}
-          onClick={() => select(t)}
-          className="capitalize transition-colors hover:text-foreground aria-pressed:text-foreground"
-        >
-          {t}
-        </button>
-      ))}
-    </div>
+    <button
+      type="button"
+      onClick={() => select(next)}
+      aria-label={`Theme: ${theme}. Switch to ${next}`}
+      title={`Theme: ${theme}`}
+      className="-m-2 rounded-md p-2 text-zinc-400 transition-colors hover:text-foreground"
+    >
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        {icons[theme]}
+      </svg>
+    </button>
   );
 }
+
+const icons: Record<Theme, React.ReactNode> = {
+  system: (
+    <>
+      <rect x="3" y="4" width="18" height="12" rx="2" />
+      <path d="M8 20h8M12 16v4" />
+    </>
+  ),
+  light: (
+    <>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+    </>
+  ),
+  dark: <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />,
+};
