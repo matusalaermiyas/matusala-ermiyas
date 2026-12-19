@@ -125,6 +125,12 @@ function Section({ title, i, children }: { title: string; i: number; children: R
   );
 }
 
+// With Cache Components, reading the time must happen inside "use cache".
+async function CurrentYear() {
+  "use cache";
+  return new Date().getFullYear();
+}
+
 export default function Home() {
   return (
     <main className="mx-auto w-full max-w-xl px-6 py-20 sm:py-28">
@@ -204,7 +210,7 @@ export default function Home() {
       </Section>
 
       <footer className="enter mt-20 flex items-center justify-between text-sm text-zinc-400" style={delay(8)}>
-        <span>© {new Date().getFullYear()} Matusala Ermiyas</span>
+        <span>© <CurrentYear /> Matusala Ermiyas</span>
         <ThemeSwitcher />
       </footer>
     </main>
