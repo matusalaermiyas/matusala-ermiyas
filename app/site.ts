@@ -1,5 +1,5 @@
-// Public URL of the deployed site (GitHub Pages). Update if you add a custom domain.
-export const siteUrl = "https://matusalaermiyas.github.io/matusala-ermiyas/";
+// Public URL of the deployed site (Vercel). Update if you add a custom domain.
+export const siteUrl = "https://matusala-codes.vercel.app/";
 
 export const siteTitle = "Matusala Ermiyas — Software Developer";
 
