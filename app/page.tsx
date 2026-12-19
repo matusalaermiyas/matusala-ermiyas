@@ -10,7 +10,6 @@ const experience = [
   {
     role: "Flutter & Next.js Developer",
     company: "Adonia Solutions",
-    period: "2024 — Present",
     items: [
       {
         title: "Ethiopian Calendar",
@@ -25,7 +24,6 @@ const experience = [
   {
     role: "Mobile & Full-Stack Developer",
     company: "Techna Teams",
-    period: "2024",
     items: [
       {
         title: "E-commerce platform",
@@ -36,7 +34,6 @@ const experience = [
   {
     role: "Mobile Developer",
     company: "GebeyaX",
-    period: "2024",
     items: [
       {
         title: "Construction marketplace",
@@ -47,7 +44,6 @@ const experience = [
   {
     role: "Mobile Developer",
     company: "Hawi Software Solutions",
-    period: "2022 — 2024",
     items: [
       {
         title: "Harambee e-Students",
@@ -169,13 +165,10 @@ export default function Home() {
         <div className="space-y-10">
           {experience.map((job) => (
             <div key={job.company}>
-              <div className="flex items-baseline justify-between gap-4">
-                <h3 className="font-medium">
-                  {job.company}
-                  <span className="font-normal text-zinc-500"> · {job.role}</span>
-                </h3>
-                <span className="shrink-0 text-sm tabular-nums text-zinc-500">{job.period}</span>
-              </div>
+              <h3 className="font-medium">
+                {job.company}
+                <span className="font-normal text-zinc-500"> · {job.role}</span>
+              </h3>
               <ul className="mt-3 space-y-2">
                 {job.items.map((item) => (
                   <li key={item.title} className="text-sm leading-6 text-zinc-600 dark:text-zinc-400">
