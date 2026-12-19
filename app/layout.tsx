@@ -28,6 +28,7 @@ export const metadata: Metadata = {
     firstName: "Matusala",
     lastName: "Ermiyas",
   },
+  verification: { google: "FpdEdiPL6TaobjC79Tn7KVaHH6VMEkBdcRk1pMXFdag" },
   twitter: {
     card: "summary",
     title: siteTitle,
