@@ -113,9 +113,12 @@ const jsonLd = {
   knowsAbout: skills,
 };
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+// Staggered welcome animation: index sets the delay (see .enter in globals.css).
+const delay = (i: number) => ({ "--i": i }) as React.CSSProperties;
+
+function Section({ title, i, children }: { title: string; i: number; children: React.ReactNode }) {
   return (
-    <section className="mt-16">
+    <section className="enter mt-16" style={delay(i)}>
       <h2 className="mb-6 text-sm font-medium text-zinc-500">{title}</h2>
       {children}
     </section>
@@ -130,15 +133,15 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <header>
-        <h1 className="text-xl font-semibold tracking-tight">Matusala Ermiyas</h1>
-        <p className="mt-1 text-zinc-500">Software Developer · Addis Ababa</p>
-        <p className="mt-6 leading-7 text-zinc-700 dark:text-zinc-300">
+        <h1 className="enter text-xl font-semibold tracking-tight" style={delay(0)}>Matusala Ermiyas</h1>
+        <p className="enter mt-1 text-zinc-500" style={delay(1)}>Software Developer · Addis Ababa</p>
+        <p className="enter mt-6 leading-7 text-zinc-700 dark:text-zinc-300" style={delay(2)}>
           I build mobile and full-stack apps with Flutter, Next.js and Node. I care about clean
           architecture, performance and software that solves real problems. I&apos;m proactive, a
           quick learner and a team player who enjoys working closely with others to ship great
           products.
         </p>
-        <nav className="mt-6 flex gap-5 text-sm">
+        <nav className="enter mt-6 flex gap-5 text-sm" style={delay(3)}>
           {links.map((l) => (
             <a
               key={l.label}
@@ -153,7 +156,7 @@ export default function Home() {
         </nav>
       </header>
 
-      <Section title="Experience">
+      <Section title="Experience" i={4}>
         <div className="space-y-10">
           {experience.map((job) => (
             <div key={job.company}>
@@ -176,7 +179,7 @@ export default function Home() {
         </div>
       </Section>
 
-      <Section title="Projects">
+      <Section title="Projects" i={5}>
         <div className="space-y-6">
           {projects.map((p) => (
             <div key={p.title}>
@@ -190,17 +193,17 @@ export default function Home() {
         </div>
       </Section>
 
-      <Section title="Skills">
+      <Section title="Skills" i={6}>
         <p className="text-sm leading-7 text-zinc-600 dark:text-zinc-400">{skills.join(" · ")}</p>
       </Section>
 
-      <Section title="Education">
+      <Section title="Education" i={7}>
         <p className="text-sm text-zinc-600 dark:text-zinc-400">
           <span className="text-foreground">BSc Computer Science</span> — Unity University
         </p>
       </Section>
 
-      <footer className="mt-20 flex items-center justify-between text-sm text-zinc-400">
+      <footer className="enter mt-20 flex items-center justify-between text-sm text-zinc-400" style={delay(8)}>
         <span>© {new Date().getFullYear()} Matusala Ermiyas</span>
         <ThemeSwitcher />
       </footer>
